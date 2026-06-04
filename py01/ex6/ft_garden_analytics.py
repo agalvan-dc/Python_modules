@@ -1,14 +1,16 @@
 #!/usr/bin/python3
 
+
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
+        self._nest = self.Nest(0, 0, 0)
 
         self._height = 0.0
         self._days = 0
 
-        self.set_height(height)
-        self.set_age(age)
+        self.set_height(height if height is not None else 0.0)
+        self.set_age(age if age is not None else 0)
 
     def get_name(self) -> str:
         return self._name
@@ -17,39 +19,60 @@ class Plant:
         return self._height
 
     def get_age(self) -> int:
-        return self._age
+        return self._days
 
     def set_height(self, height: float) -> None:
         if height < 0:
-            raise ValueError("Height cant be negative")
-        else:
-            self._height = height
+            raise ValueError("Height can't be negative")
+        self._height = height
 
     def set_age(self, age: int) -> None:
         if age < 0:
-            raise ValueError("Age cant be negative")
-        else:
-            self._age = age
+            raise ValueError("Age can't be negative")
+        self._days = age
 
     def show(self) -> None:
-        print(f"{self._name}:"
-              f"{round(self._height, 1)}cm, {self._days} days old")
+        self._nest._num_show += 1
+        print(f"{self._name}: {round(self._height, 1)}cm,"
+              f"{self._days} days old")
 
     def grow(self) -> None:
         self.set_height(self.get_height() + 0.8)
+        self._nest._num_grow += 1
 
     def advance_age(self) -> None:
+        self._nest._num_age += 1
         self.set_age(self.get_age() + 1)
+
+    @staticmethod
+    def age_check(age: int) -> bool:
+        return age > 365
+
+    @classmethod
+    def anonymous_plant(cls, name: str = "Unknown Plant",
+                        height: float = None, age: int = None) -> "Plant":
+        return cls(name=name, height=height, age=age)
+
+    class Nest:
+        def __init__(self, num_grow: int, num_age: int, num_show: int):
+            self._num_grow = num_grow
+            self._num_age = num_age
+            self._num_show = num_show
+            self._num_produce_shade = 0
+
+        def num_calls_grow(self) -> None:
+            print(f"Stats: {self._num_grow} grow, {self._num_show} show,"
+                  f"{self._num_age} age")
 
 
 class Flower(Plant):
     def __init__(self, name: str, height: float, age: int, color: str):
-        super().__init__(self, name, height, age)
+        super().__init__(name, height, age)
         self._color = color
         self._is_blooming = False
 
     def bloom(self) -> None:
-        self.is_blooming = True
+        self._is_blooming = True
 
     def show(self) -> None:
         super().show()
@@ -61,41 +84,45 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name: str, height: float, age: int,
-                 trunk_diameter: float):
-        super().__init__(self, name, height, age)
+    def __init__(self, name: str, height: float,
+                 age: int, trunk_diameter: float):
+        super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
 
-    def is_producing_shade() -> bool:
+    def is_producing_shade(self) -> bool:
         return True
 
     def produce_shade(self) -> None:
+        self._nest._num_produce_shade += 1
         if self.is_producing_shade():
-            print(f"{self._name} now produces a shade of {self._height}"
-                  f"cm long and {self._trunk_diameter}cm wide")
+            print(f"{self._name} now producesa shade of"
+                  f"{round(self._height, 1)}cm long and "
+                  f"{self._trunk_diameter}cm wide")
         else:
-            print(f"{self._name} doesnt produce shade")
+            print(f"{self._name} doesn't produce shade")
 
-    def show(self):
-        print("=== Tree")
-        print(f"{self._name}: {self._height}cm, {self._age} days old")
+    def show(self) -> None:
+        print("=== Tree ===")
+        super().show()
+        print(f"{self._nest._num_produce_shade} shade calls")
         self.produce_shade()
 
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, age: int,
                  harvest_season: str, nutritional_value: int):
-        super().__init__(self, name, height, age)
+        super().__init__(name, height, age)
         self._harvest_season = harvest_season
-        self._nutritional_value = 0
+        self._nutritional_value = nutritional_value
 
     def grow(self) -> None:
         self.set_height(self.get_height() + 2.1)
+        self._nest._num_grow += 1
         self._nutritional_value += 1
 
-    def age(self) -> None:
-        self.advance_age()
-        self._nutritrional_value += 1
+    def advance_age(self) -> None:
+        super().advance_age()
+        self._nutritional_value += 1
 
     def show(self) -> None:
         super().show()
@@ -103,31 +130,49 @@ class Vegetable(Plant):
         print(f"Nutritional value: {self._nutritional_value}")
 
 
+class Seed(Flower):
+    def __init__(self, name: str, height: float, age: int, color: str,
+                 is_blooming: bool, seeds: int):
+        super().__init__(name, height, age, color)
+        self._is_blooming = is_blooming
+        self._seeds = seeds
+
+    def show(self) -> None:
+        super().show()
+        if self._is_blooming:
+            self._seeds = 42
+        print(f"Seeds: {self._seeds}")
+
+
+def ft_display_stats(plant: Plant) -> None:
+    plant._nest.num_calls_grow()
+
+
 if __name__ == "__main__":
     print("=== Garden Plant Types ===")
 
-    print("=== Flower")
+    print("\n=== Flower ===")
     rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
 
-    print("[asking the rose to bloom]")
+    print("\n[asking the rose to bloom]")
     rose.bloom()
     rose.show()
 
-    print("=== Tree")
+    print("\n=== Tree ===")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
 
-    print("[asking the oak to produce shade]")
-    oak.produce_shade()
-
-    print("=== Vegetable")
-    tomato = Vegetable("Tomato", 5.0, 10, "April")
+    print("\n=== Vegetable ===")
+    tomato = Vegetable("Tomato", 5.0, 10, "April", 10)
     tomato.show()
 
-    print("[make tomato grow and age for 20 days]")
-
+    print("\n[make tomato grow and age for 20 days]")
     for _ in range(20):
         tomato.grow()
-        tomato.age()
+        tomato.advance_age()
     tomato.show()
+
+    print("\n=== Anonymous Plant Factory Example ===")
+    mystery = Plant.anonymous_plant()
+    mystery.show()
