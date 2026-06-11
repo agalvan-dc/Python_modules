@@ -7,7 +7,7 @@ class Plant:
         self._nest = self.Nest(0, 0, 0)
 
         self._height = 0.0
-        self._days = 0
+        self._age = 0
 
         self.set_height(height if height is not None else 0.0)
         self.set_age(age if age is not None else 0)
@@ -19,7 +19,7 @@ class Plant:
         return self._height
 
     def get_age(self) -> int:
-        return self._days
+        return self._age
 
     def set_height(self, height: float) -> None:
         if height < 0:
@@ -29,12 +29,12 @@ class Plant:
     def set_age(self, age: int) -> None:
         if age < 0:
             raise ValueError("Age can't be negative")
-        self._days = age
+        self._age = age
 
     def show(self) -> None:
         self._nest._num_show += 1
-        print(f"{self._name}: {round(self._height, 1)}cm,"
-              f"{self._days} days old")
+        print(f"{self._name}: {round(self._height, 1)}cm, "
+              f"{self._age} days old")
 
     def grow(self) -> None:
         self.set_height(self.get_height() + 0.8)
@@ -50,11 +50,11 @@ class Plant:
 
     @classmethod
     def anonymous_plant(cls, name: str = "Unknown Plant",
-                        height: float = None, age: int = None) -> "Plant":
+                        height: float = 0, age: int = 0) -> "Plant":
         return cls(name=name, height=height, age=age)
 
     class Nest:
-        def __init__(self, num_grow: int, num_age: int, num_show: int):
+        def __init__(self, num_grow: int, num_age: int, num_show: int) -> None:
             self._num_grow = num_grow
             self._num_age = num_age
             self._num_show = num_show
@@ -66,7 +66,7 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, age: int, color: str):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age)
         self._color = color
         self._is_blooming = False
@@ -85,7 +85,7 @@ class Flower(Plant):
 
 class Tree(Plant):
     def __init__(self, name: str, height: float,
-                 age: int, trunk_diameter: float):
+                 age: int, trunk_diameter: float) -> None:
         super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
 
@@ -95,14 +95,13 @@ class Tree(Plant):
     def produce_shade(self) -> None:
         self._nest._num_produce_shade += 1
         if self.is_producing_shade():
-            print(f"{self._name} now producesa shade of"
+            print(f"{self._name} now produces a shade of "
                   f"{round(self._height, 1)}cm long and "
                   f"{self._trunk_diameter}cm wide")
         else:
             print(f"{self._name} doesn't produce shade")
 
     def show(self) -> None:
-        print("=== Tree ===")
         super().show()
         print(f"{self._nest._num_produce_shade} shade calls")
         self.produce_shade()
@@ -110,7 +109,7 @@ class Tree(Plant):
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, age: int,
-                 harvest_season: str, nutritional_value: int):
+                 harvest_season: str, nutritional_value: int) -> None:
         super().__init__(name, height, age)
         self._harvest_season = harvest_season
         self._nutritional_value = nutritional_value
@@ -132,7 +131,7 @@ class Vegetable(Plant):
 
 class Seed(Flower):
     def __init__(self, name: str, height: float, age: int, color: str,
-                 is_blooming: bool, seeds: int):
+                 is_blooming: bool, seeds: int) -> None:
         super().__init__(name, height, age, color)
         self._is_blooming = is_blooming
         self._seeds = seeds

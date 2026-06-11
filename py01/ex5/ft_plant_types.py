@@ -1,11 +1,11 @@
 #!/usr/bin/python3
 
 class Plant:
-    def __init__(self, name: str, height: float, age: int) -> None:
+    def __init__(self, name: str, height: float, age: int):
         self._name = name
 
         self._height = 0.0
-        self._days = 0
+        self._age = 0
 
         self.set_height(height)
         self.set_age(age)
@@ -33,7 +33,7 @@ class Plant:
 
     def show(self) -> None:
         print(f"{self._name}:"
-              f"{round(self._height, 1)}cm, {self._days} days old")
+              f"{round(self._height, 1)}cm, {self._age} days old")
 
     def grow(self) -> None:
         self.set_height(self.get_height() + 0.8)
@@ -44,12 +44,12 @@ class Plant:
 
 class Flower(Plant):
     def __init__(self, name: str, height: float, age: int, color: str):
-        super().__init__(self, name, height, age)
+        super().__init__(name, height, age)
         self._color = color
         self._is_blooming = False
 
     def bloom(self) -> None:
-        self.is_blooming = True
+        self._is_blooming = True
 
     def show(self) -> None:
         super().show()
@@ -63,10 +63,10 @@ class Flower(Plant):
 class Tree(Plant):
     def __init__(self, name: str, height: float, age: int,
                  trunk_diameter: float):
-        super().__init__(self, name, height, age)
+        super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
 
-    def is_producing_shade() -> bool:
+    def is_producing_shade(self) -> bool:
         return True
 
     def produce_shade(self) -> None:
@@ -76,16 +76,16 @@ class Tree(Plant):
         else:
             print(f"{self._name} doesnt produce shade")
 
-    def show(self):
+    def show(self) -> None:
         print("=== Tree")
-        print(f"{self._name}: {self._height}cm, {self._age} days old")
+        print(f"{self._name}: {self._height}cm, {self._age} age old")
         self.produce_shade()
 
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, age: int,
                  harvest_season: str, nutritional_value: int):
-        super().__init__(self, name, height, age)
+        super().__init__(name, height, age)
         self._harvest_season = harvest_season
         self._nutritional_value = 0
 
@@ -95,7 +95,7 @@ class Vegetable(Plant):
 
     def age(self) -> None:
         self.advance_age()
-        self._nutritrional_value += 1
+        self._nutritional_value += 1
 
     def show(self) -> None:
         super().show()
@@ -122,10 +122,10 @@ if __name__ == "__main__":
     oak.produce_shade()
 
     print("=== Vegetable")
-    tomato = Vegetable("Tomato", 5.0, 10, "April")
+    tomato = Vegetable("Tomato", 5.0, 10, "April", 0)
     tomato.show()
 
-    print("[make tomato grow and age for 20 days]")
+    print("[make tomato grow and age for 20 age]")
 
     for _ in range(20):
         tomato.grow()
