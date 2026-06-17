@@ -14,6 +14,7 @@ def get_player_pos() -> tuple[float, float, float]:
         else:
             bad = str(e).split("'")[1]
             print(f"Error on parameter '{bad}': {e}")
+        return (0, 0, 0)
 
 
 def dist_to_center(coor: tuple[float, float, float]) -> float:

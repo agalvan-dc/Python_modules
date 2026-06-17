@@ -17,7 +17,7 @@ def garden_operations(operation_number: int) -> None:
                 print(f"Caught FileNotFoundError: {e}")
         case 3:
             try:
-                print("hello" + 15)
+                print("hello" + 15)    # type: ignore
             except Exception as e:
                 print(f"Caught TypeError: {e}")
         case _:
