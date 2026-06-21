@@ -22,11 +22,13 @@ def ft_score_analytics() -> list[int]:
     if n == 1:
         raise EmptyArgsException()
 
-    for i in range(1, n):
+    i = 1
+    while i < n:
         try:
             scores.append(int(sys.argv[i]))
         except ValueError:
             raise NoNumericException(sys.argv[i])
+        i += 1
 
     return scores
 
