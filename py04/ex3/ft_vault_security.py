@@ -10,7 +10,7 @@ def secure_archive(file: str, option: str = "r",
             else:
                 content = file_io.read()
                 return True, content
-                
+
     except Exception as e:
         return False, str(e)
 
