@@ -9,6 +9,15 @@ class DataProcessor(ABC):
         self._storage: list[str] = []
         self._rank: int = 0
 
+    def get_name(self) -> str:
+        return self.__class__.__name__.replace("Processor", " Processor")
+
+    def get_remaining(self) -> int:
+        return len(self._storage)
+
+    def get_total_processed(self) -> int:
+        return self._rank + len(self._storage)
+
     @abstractmethod
     def validate(self, data: Any) -> bool:
         pass
@@ -97,91 +106,91 @@ class LogProcessor(DataProcessor):
 
 
 class DataStream:
-    def __init__(self, proc: DataProcessor) -> None:
-        self._proc = proc
-
+    def __init__(self) -> None:
+        self._processors: list[DataProcessor] = []
 
     def register_processor(self, proc: DataProcessor) -> None:
-
+        self._processors.append(proc)
 
     def process_stream(self, stream: list[Any]) -> None:
-        list_processors: list[DataProcessor] = [
-        NumericProcessor(),
-        TextProcessor(),
-        LogProcessor()
-    ]
+        for data in stream:
+            handled = False
+            for proc in self._processors:
+                if proc.validate(data):
+                    proc.ingest(data)
+                    handled = True
+                    break
+            if not handled:
+                print("DataStream error - "
+                      f"Can't process element in stream: {data}")
 
-    for processor in list_processors:
-        processed = False
-        if processor.validate(stream):
-            processor.ingest(stream)
-            processed = True
-            break
-        if processed is not True:
-            print(f"DataStream error - Can't process element in stream: {stream}")
     def print_processors_stats(self) -> None:
-
+        print("== DataStream statistics ==")
+        if not self._processors:
+            print("No processor found, no data")
+        else:
+            for proc in self._processors:
+                print(f"{proc.get_name()}: "
+                      f"total {proc.get_total_processed()} "
+                      f"items processed, remaining {proc.get_remaining()} "
+                      "on processor")
 
 
 def main() -> None:
-    print("=== Code Nexus - Data Processor ===")
+    print("=== Code Nexus - Data Stream ===")
+    print("Initialize Data Stream...")
 
-    # --- NumericProcessor Tests ---
-    print("Testing Numeric Processor...")
-    num_processor = NumericProcessor()
+    stream = DataStream()
+    stream.print_processors_stats()
 
-    print(f"Trying to validate input '42': {num_processor.validate(42)}")
-    print(f"Trying to validate input 'Hello': "
-          f"{num_processor.validate('Hello')}")
+    print("Registering Numeric Processor")
+    num_proc = NumericProcessor()
+    stream.register_processor(num_proc)
 
-    print("Test invalid ingestion of string 'foo' without prior validation:")
-    try:
-        num_processor.ingest("foo")  # type: ignore
-    except Exception as e:
-        print(f"Got exception: {e}")
-
-    num_data: list[int | float] = [1, 2, 3, 4, 5]
-    print(f"Processing data: {num_data}")
-    num_processor.ingest(num_data)
-
-    print("Extracting 3 values...")
-    for _ in range(3):
-        rank, val = num_processor.output()
-        print(f"Numeric value {rank}: {val}")
-
-    # --- TextProcessor Tests ---
-    print("Testing Text Processor...")
-    text_processor = TextProcessor()
-
-    print(f"Trying to validate input '42': {text_processor.validate(42)}")
-
-    text_data: list[str] = ['Hello', 'Nexus', 'World']
-    print(f"Processing data: {text_data}")
-    text_processor.ingest(text_data)
-
-    print("Extracting 1 value...")
-    for _ in range(1):
-        rank, val = text_processor.output()
-        print(f"Text value {rank}: {val}")
-
-    # --- LogProcessor Tests ---
-    print("Testing Log Processor...")
-    log_processor = LogProcessor()
-
-    print(f"Trying to validate input 'Hello': "
-          f"{log_processor.validate('Hello')}")
-
-    log_data: list[dict[str, str]] = [
-        {'log_level': 'NOTICE', 'log_message': 'Connection to server'},
-        {'log_level': 'ERROR', 'log_message': 'Unauthorized access!'}
+    batch = [
+        'Hello world',
+        [3.14, -1, 2.71],
+        [
+            {
+                'log_level': 'WARNING',
+                'log_message': 'Telnet access! Use ssh instead'
+            },
+            {
+                'log_level': 'INFO',
+                'log_message': 'User wil is connected'
+            }
+        ],
+        42,
+        ['Hi', 'five']
     ]
-    print(f"Processing data: {log_data}")
-    log_processor.ingest(log_data)
 
-    print("Extracting 2 values...")
+    print(f"Send first batch of data on stream: {batch}")
+    stream.process_stream(batch)
+
+    stream.print_processors_stats()
+
+    print("Registering other data processors")
+    text_proc = TextProcessor()
+    log_proc = LogProcessor()
+
+    stream.register_processor(text_proc)
+    stream.register_processor(log_proc)
+
+    print("Send the same batch again")
+    stream.process_stream(batch)
+
+    stream.print_processors_stats()
+
+    print("Consume some elements from "
+          "the data processors: Numeric 3, Text 2, Log 1")
+    for _ in range(3):
+        num_proc.output()
     for _ in range(2):
-        rank, val = log_processor.output()
-        print(f"Log entry {rank}: {val}")
+        text_proc.output()
+    for _ in range(1):
+        log_proc.output()
+
+    stream.print_processors_stats()
 
 
 if __name__ == "__main__":
