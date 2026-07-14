@@ -10,7 +10,7 @@ def main() -> None:
     print("Now show that not all funcionts can be reached")
     print("This will raise an exception!")
     try:
-        print(f"{alchemy.create_earth()}")
+        print(f"{alchemy.create_earth()}")  # type: ignore
     except Exception as e:
         print(f"Testing the hidden create_earth: {e}")
 

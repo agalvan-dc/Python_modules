@@ -1,1 +1,5 @@
-from . import recipes  # type: ignore
+from . import recipes as recipes
+
+__all__ = [
+    "recipes"
+]

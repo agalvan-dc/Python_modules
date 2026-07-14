@@ -1,1 +1,5 @@
-from . import light_spellbook  # type: ignore
+from . import light_spellbook
+
+__all__ = [
+    "light_spellbook"
+]
