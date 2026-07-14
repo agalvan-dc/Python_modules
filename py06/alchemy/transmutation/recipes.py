@@ -4,7 +4,7 @@ import alchemy.potions
 from elements import create_fire
 
 
-def lead_to_gold() -> None:
+def lead_to_gold() -> str:
     air = alchemy.create_air()
     strength = alchemy.potions.strength_potion()
     fire = create_fire()
