@@ -3,7 +3,7 @@
 import ex1
 
 
-def HealFactory(factory: ex1.CreatureFactory) -> None:
+def HealFactory(factory: ex1.HealingCreatureFactory) -> None:
     base_creature = factory.create_base()
     evolved_creature = factory.create_evolved()
 
@@ -18,7 +18,7 @@ def HealFactory(factory: ex1.CreatureFactory) -> None:
     print(evolved_creature.heal())
 
 
-def TransformFactory(factory: ex1.CreatureFactory) -> None:
+def TransformFactory(factory: ex1.TransformingCreatureFactory) -> None:
     base_creature = factory.create_base()
     evolved_creature = factory.create_evolved()
 
@@ -37,9 +37,9 @@ def TransformFactory(factory: ex1.CreatureFactory) -> None:
     print(evolved_creature.revert())
 
 
-def main():
-    heal = ex1.HealingFactory()
-    transform = ex1.TransformingFactory()
+def main() -> None:
+    heal = ex1.HealingCreatureFactory()
+    transform = ex1.TransformingCreatureFactory()
 
     print("Testing Creature with healing capability")
     HealFactory(heal)

@@ -3,35 +3,28 @@
 from abc import ABC, abstractmethod
 
 
-class HealingCreature(ABC):
+class Creature(ABC):
     def __init__(self, name: str, type: str) -> None:
         self._name = name
         self._type = type
-
-    def describe(self) -> str:
-        return f"{self._name} is a {self._type} type Creature"
 
     @abstractmethod
     def attack(self) -> str:
         pass
 
+    def describe(self) -> str:
+        return f"{self._name} is a {self._type} type Creature"
+
+
+class HealCapability(ABC):
     @abstractmethod
     def heal(self) -> str:
         pass
 
 
-class TransformingCreature(ABC):
-    def __init__(self, name: str, type: str) -> None:
-        self._name = name
-        self._type = type
+class TransformCapability(ABC):
+    def __init__(self) -> None:
         self._is_transformed = False
-
-    def describe(self) -> str:
-        return f"{self._name} is a {self._type} type Creature"
-
-    @abstractmethod
-    def attack(self) -> str:
-        pass
 
     @abstractmethod
     def transform(self) -> str:
@@ -42,7 +35,7 @@ class TransformingCreature(ABC):
         pass
 
 
-class Sproutling(HealingCreature):
+class Sproutling(Creature, HealCapability):
     def __init__(self) -> None:
         super().__init__("Sproutling", "Grass")
 
@@ -53,7 +46,7 @@ class Sproutling(HealingCreature):
         return "Sproutling heals itself for a small amount!"
 
 
-class Bloomelle(HealingCreature):
+class Bloomelle(Creature, HealCapability):
     def __init__(self) -> None:
         super().__init__("Bloomelle", "Grass/Fairy")
 
@@ -64,7 +57,7 @@ class Bloomelle(HealingCreature):
         return "Bloomelle heals itself and others for a large amount"
 
 
-class Shiftling(TransformingCreature):
+class Shiftling(Creature, TransformCapability):
     def __init__(self) -> None:
         super().__init__("Shiftling", "Normal")
 
@@ -82,7 +75,7 @@ class Shiftling(TransformingCreature):
         return "Shiftling returns to normal."
 
 
-class Morphagon(TransformingCreature):
+class Morphagon(Creature, TransformCapability):
     def __init__(self) -> None:
         super().__init__("Morphagon", "Normal/Dragon")
 
@@ -102,25 +95,25 @@ class Morphagon(TransformingCreature):
 
 class CreatureFactory(ABC):
     @abstractmethod
-    def create_base() -> None:
+    def create_base(self) -> Creature:
         pass
 
     @abstractmethod
-    def create_evolved() -> None:
+    def create_evolved(self) -> Creature:
         pass
 
 
-class HealingFactory(CreatureFactory):
-    def create_base(self) -> None:
+class HealingCreatureFactory(CreatureFactory):
+    def create_base(self) -> Sproutling:
         return Sproutling()
 
-    def create_evolved(self) -> None:
+    def create_evolved(self) -> Bloomelle:
         return Bloomelle()
 
 
-class TransformingFactory(CreatureFactory):
-    def create_base(self) -> None:
+class TransformingCreatureFactory(CreatureFactory):
+    def create_base(self) -> Shiftling:
         return Shiftling()
 
-    def create_evolved(self) -> None:
+    def create_evolved(self) -> Morphagon:
         return Morphagon()
