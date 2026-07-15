@@ -1,12 +1,12 @@
 #!/usr/bin/python3
 
-import alchemy.potions
+from .. import potions
 from elements import create_fire
 
 
 def lead_to_gold() -> str:
-    air = alchemy.create_air()
-    strength = alchemy.potions.strength_potion()
+    air = potions.alchemy.create_air()
+    strength = potions.strength_potion()
     fire = create_fire()
     spell = "Recipe transmuting Lead to Gold:"
     return f"{spell} brew '{air}' and '{strength}' mixed with '{fire}'"
