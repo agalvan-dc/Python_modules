@@ -160,7 +160,7 @@ class DataStream:
                 plugin.process_output(data_to_export)
 
     def print_processors_stats(self) -> None:
-        print("== DataStream statistics ==")
+        print("\n== DataStream statistics ==")
         if not self._processors:
             print("No processor found, no data")
         else:
@@ -174,9 +174,8 @@ class DataStream:
                 )
 
 
-# --- 5. Escenario Principal ---
 def main() -> None:
-    print("=== Code Nexus - Data Pipeline ===")
+    print("=== Code Nexus - Data Pipeline ===\n")
     print("Initialize Data Stream...")
 
     stream = DataStream()
@@ -204,11 +203,11 @@ def main() -> None:
         ['Hi', 'five']
     ]
 
-    print(f"Send first batch of data on stream: {batch1}")
+    print(f"\nSend first batch of data on stream: {batch1}")
     stream.process_stream(batch1)
     stream.print_processors_stats()
 
-    print("Send 3 processed data from each processor to a CSV plugin:")
+    print("\nSend 3 processed data from each processor to a CSV plugin:")
     csv_plugin = CSVExportPlugin()
     stream.output_pipeline(3, csv_plugin)
 
@@ -231,11 +230,11 @@ def main() -> None:
         'World hello'
     ]
 
-    print(f"Send another batch of data: {batch2}")
+    print(f"\nSend another batch of data: {batch2}")
     stream.process_stream(batch2)
     stream.print_processors_stats()
 
-    print("Send 5 processed data from each processor to a JSON plugin:")
+    print("\nSend 5 processed data from each processor to a JSON plugin:")
     json_plugin = JSONExportPlugin()
     stream.output_pipeline(5, json_plugin)
 

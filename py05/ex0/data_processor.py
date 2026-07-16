@@ -123,7 +123,7 @@ def main() -> None:
         print(f"Numeric value {rank}: {val}")
 
     # --- TextProcessor Tests ---
-    print("Testing Text Processor...")
+    print("\nTesting Text Processor...")
     text_processor = TextProcessor()
 
     print(f"Trying to validate input '42': {text_processor.validate(42)}")
@@ -138,7 +138,7 @@ def main() -> None:
         print(f"Text value {rank}: {val}")
 
     # --- LogProcessor Tests ---
-    print("Testing Log Processor...")
+    print("\nTesting Log Processor...")
     log_processor = LogProcessor()
 
     print(f"Trying to validate input 'Hello': "

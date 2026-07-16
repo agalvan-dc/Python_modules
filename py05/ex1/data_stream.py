@@ -125,7 +125,7 @@ class DataStream:
                       f"Can't process element in stream: {data}")
 
     def print_processors_stats(self) -> None:
-        print("== DataStream statistics ==")
+        print("\n== DataStream statistics ==")
         if not self._processors:
             print("No processor found, no data")
         else:
@@ -137,13 +137,13 @@ class DataStream:
 
 
 def main() -> None:
-    print("=== Code Nexus - Data Stream ===")
+    print("=== Code Nexus - Data Stream ===\n")
     print("Initialize Data Stream...")
 
     stream = DataStream()
     stream.print_processors_stats()
 
-    print("Registering Numeric Processor")
+    print("\nRegistering Numeric Processor")
     num_proc = NumericProcessor()
     stream.register_processor(num_proc)
 
@@ -164,24 +164,24 @@ def main() -> None:
         ['Hi', 'five']
     ]
 
-    print(f"Send first batch of data on stream: {batch}")
+    print(f"\nSend first batch of data on stream: {batch}")
     stream.process_stream(batch)
 
     stream.print_processors_stats()
 
-    print("Registering other data processors")
+    print("\nRegistering other data processors")
     text_proc = TextProcessor()
     log_proc = LogProcessor()
 
     stream.register_processor(text_proc)
     stream.register_processor(log_proc)
 
-    print("Send the same batch again")
+    print("\nSend the same batch again")
     stream.process_stream(batch)
 
     stream.print_processors_stats()
 
-    print("Consume some elements from "
+    print("\nConsume some elements from "
           "the data processors: Numeric 3, Text 2, Log 1")
     for _ in range(3):
         num_proc.output()
