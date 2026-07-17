@@ -13,7 +13,6 @@ def check_dependencies() -> None:
     packages = {
         'pandas': 'Data manipulation ready',
         'numpy': 'Numerical computation ready',
-        'requests': 'Network access ready',
         'matplotlib': 'Visualization ready'
     }
 
