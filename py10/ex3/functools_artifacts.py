@@ -18,12 +18,21 @@ def spell_reducer(spells: list[int], operation: str) -> int:
     return 0
 
 
+def based_enchantment(power: int, element: str, target: str) -> str:
+    return f"[{element} lvl {power}] {target}"
+
+
 def partial_enchanter(base_enchantment: Callable) -> dict[str, Callable]:
-    
+    return {
+        'earthen': functools.partial(base_enchantment, 50, 'Earthen'),
+        'frozen': functools.partial(base_enchantment, 50, 'Frozen'),
+        'flaming': functools.partial(base_enchantment, 50, 'Flaming')
+    }
 
 
 def memoized_fibonacci(n: int) -> int:
-
+    @functools.lru_cache
+    
 
 
 def spell_dispatcher() -> Callable[[Any], str]:
