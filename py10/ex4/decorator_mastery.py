@@ -90,7 +90,22 @@ class MageGuild:
 
 
 def main() -> None:
-    print("=== Decorator Mastery ===")
+
+    print("Testing spell timer...")
+    result = fireball()
+    print(f"Result: {result}")
+
+    print("Testing retrying spell...")
+    print(failing_spell())
+    print(waaaagh_spell())
+
+    print("Testing MageGuild...")
+    print(MageGuild.validate_mage_name("Gandalf the Grey"))
+    print(MageGuild.validate_mage_name("M4g3_99"))
+
+    guild = MageGuild()
+    print(guild.cast_spell("Lightning", power=15))
+    print(guild.cast_spell("Fireball", power=5))
 
 
 if __name__ == "__main__":
