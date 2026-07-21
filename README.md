@@ -1,6 +1,4 @@
-# Módulos del Proyecto - Bootcamp Python
-
-A contnuacón se presentan todos los módulos undos y ordenados cronológcamente (del 00 al 04), estructurados en formato Markdown y sn emotconos.
+# Python Modules
 
 ---
 
@@ -95,7 +93,7 @@ A contnuacón se presentan todos los módulos undos y ordenados cronológcamente
 
 ---
 
-## Module: Code Nexus (Polymorphic Data Streams in the Digital Matrix)
+## Module 5: Code Nexus (Polymorphic Data Streams in the Digital Matrix)
 
 * **Main Objective:** Design adaptive data processing architectures using abstract classes, inheritance, and polymorphism in Python[cite: 13].
 * **Exercise 0 (Data Processor):** Creation of the abstract base class `DataProcessor` using `abc.ABC`, defining abstract methods (`validate`, `ingest`) and concrete methods (`output`), and implementing specialized processors (`NumericProcessor`, `TextProcessor`, `LogProcessor`)[cite: 13].
@@ -104,7 +102,7 @@ A contnuacón se presentan todos los módulos undos y ordenados cronológcamente
 
 ---
 
-## Module: The Codex (Mastering Python's Import Mysteries)
+## Module 6: The Codex (Mastering Python's Import Mysteries)
 
 * **Main Objective:** Master Python's import system, package structure, and dependency resolution[cite: 14].
 * **Part I (The Alembic):** Fundamentals of importing local files using `import` and `from ... import` syntax, controlling interface exposure through `__init__.py`[cite: 14].
@@ -114,7 +112,7 @@ A contnuacón se presentan todos los módulos undos y ordenados cronológcamente
 
 ---
 
-## Module: Data Deck (Abstract Card Architecture)
+## Module 7: Data Deck (Abstract Card Architecture)
 
 * **Main Objective:** Master advanced object-oriented design patterns such as Abstract Factory, Multiple Inheritance by Capabilities, and Strategy Pattern[cite: 15].
 * **Exercise 0 (Creature Factory):** Implementation of the *Abstract Factory* pattern (`CreatureFactory`) to instantiate families of objects (`Creature`) without directly exposing concrete classes[cite: 15].
@@ -123,7 +121,7 @@ A contnuacón se presentan todos los módulos undos y ordenados cronológcamente
 
 ---
 
-## Module: The Matrix (Welcome to the Real World of Data Engineering)
+## Module 8: The Matrix (Welcome to the Real World of Data Engineering)
 
 * **Main Objective:** Build development infrastructure using virtual environments, package management, and environment variable handling[cite: 16].
 * **Exercise 0 (Entering the Matrix):** Development of the `construct.py` script to detect whether code runs inside a virtual environment (`venv`) and display package paths[cite: 16].
@@ -132,7 +130,7 @@ A contnuacón se presentan todos los módulos undos y ordenados cronológcamente
 
 ---
 
-## Module: Cosmic Data (Discover Pydantic Models & Validation)
+## Module 9: Cosmic Data (Discover Pydantic Models & Validation)
 
 * **Main Objective:** Master syntactic and semantic data structuring and validation in Python using Pydantic v2[cite: 17].
 * **Exercise 0 (Space Station Data):** Model construction using `BaseModel` and defining constraints on individual fields using `Field`[cite: 17].
@@ -141,7 +139,7 @@ A contnuacón se presentan todos los módulos undos y ordenados cronológcamente
 
 ---
 
-## Module: FuncMage (Master the Ancient Arts of Functional Programming)
+## Module 10: FuncMage (Master the Ancient Arts of Functional Programming)
 
 * **Main Objective:** Master functional programming principles in Python, including lambdas, higher-order functions, lexical scoping closures, and decorators[cite: 18].
 * **Exercise 0 (Lambda Sanctum):** Creation and manipulation of anonymous `lambda` functions combined with built-in functions such as `map`, `filter`, `sorted`, `min`, and `max`[cite: 18].
